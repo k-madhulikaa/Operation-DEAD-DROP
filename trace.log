@@ -1,0 +1,68 @@
+﻿  1  ('MOVE', 'E')      -> OK         at (1, 2)
+  2  ('MOVE', 'E')      -> OK         at (1, 3)
+  3  ('MOVE', 'E')      -> OK         at (1, 4)
+  4  ('MOVE', 'E')      -> OK         at (1, 5)
+  5  ('MOVE', 'E')      -> OK         at (1, 6)
+  6  ('MOVE', 'E')      -> OK         at (1, 7)
+  7  ('MOVE', 'E')      -> FOUND_FILE at (1, 8)
+  8  ('MOVE', 'W')      -> OK         at (1, 7)
+  9  ('MOVE', 'W')      -> OK         at (1, 6)
+ 10  ('MOVE', 'W')      -> OK         at (1, 5)
+ 11  ('MOVE', 'W')      -> OK         at (1, 4)
+ 12  ('MOVE', 'W')      -> OK         at (1, 3)
+ 13  ('MOVE', 'W')      -> OK         at (1, 2)
+ 14  ('MOVE', 'W')      -> OK         at (1, 1)
+ 15  ('EXTRACT',)       -> EXTRACTED  at (1, 1)
+{'map': 'map_A', 'file_extracted': True, 'agent_alive': True, 'actions_used': 15, 'actions_left': 85}
+8  _ _ _ M _ _ _ _
+7  _ _ M _ _ _ _ M
+6  _ _ _ _ _ M _ _
+5  _ _ _ _ _ _ _ _
+4  _ _ _ _ _ _ _ _
+3  _ _ _ _ _ _ _ _
+2  _ _ _ _ _ _ _ _
+1  S . . . . . . F
+   1 2 3 4 5 6 7 8
+S=mission point  M=mine  F=file  .=visited  X=destroyed
+  1  ('MOVE', 'N')      -> OK         at (2, 1)
+  2  ('MOVE', 'N')      -> OK         at (3, 1)
+  3  ('MOVE', 'N')      -> OK         at (4, 1)
+  4  ('MOVE', 'N')      -> OK         at (5, 1)
+  5  ('MOVE', 'S')      -> OK         at (4, 1)
+  6  ('MOVE', 'E')      -> OK         at (4, 2)
+  7  ('MOVE', 'S')      -> OK         at (3, 2)
+  8  ('MOVE', 'E')      -> OK         at (3, 3)
+  9  ('MOVE', 'N')      -> OK         at (4, 3)
+ 10  ('MOVE', 'N')      -> OK         at (5, 3)
+ 11  ('MOVE', 'S')      -> OK         at (4, 3)
+ 12  ('MOVE', 'E')      -> OK         at (4, 4)
+ 13  ('MOVE', 'N')      -> OK         at (5, 4)
+ 14  ('MOVE', 'N')      -> OK         at (6, 4)
+ 15  ('MOVE', 'N')      -> OK         at (7, 4)
+ 16  ('MOVE', 'S')      -> OK         at (6, 4)
+ 17  ('MOVE', 'W')      -> OK         at (6, 3)
+ 18  ('MOVE', 'N')      -> OK         at (7, 3)
+ 19  ('MOVE', 'N')      -> OK         at (8, 3)
+ 20  ('MOVE', 'S')      -> OK         at (7, 3)
+ 21  ('MOVE', 'W')      -> OK         at (7, 2)
+ 22  ('MOVE', 'N')      -> OK         at (8, 2)
+ 23  ('MOVE', 'W')      -> FOUND_FILE at (8, 1)
+ 24  ('MOVE', 'S')      -> OK         at (7, 1)
+ 25  ('MOVE', 'S')      -> OK         at (6, 1)
+ 26  ('MOVE', 'S')      -> OK         at (5, 1)
+ 27  ('MOVE', 'S')      -> OK         at (4, 1)
+ 28  ('MOVE', 'S')      -> OK         at (3, 1)
+ 29  ('MOVE', 'S')      -> OK         at (2, 1)
+ 30  ('MOVE', 'S')      -> OK         at (1, 1)
+ 31  ('EXTRACT',)       -> EXTRACTED  at (1, 1)
+{'map': 'map_B', 'file_extracted': True, 'agent_alive': True, 'actions_used': 31, 'actions_left': 69}
+8  F . . M _ _ _ _
+7  . . . . _ _ _ _
+6  . _ . . _ _ _ _
+5  . M . . _ M M _
+4  . . . . _ M _ _
+3  . . . _ _ _ _ _
+2  . _ _ _ _ _ _ _
+1  S _ _ _ _ _ _ _
+   1 2 3 4 5 6 7 8
+S=mission point  M=mine  F=file  .=visited  X=destroyed
