@@ -46,7 +46,7 @@ Python 3 with numpy, pandas, scikit-learn and matplotlib.
 | Module | Role |
 | :--- | :--- |
 | `agent.py` | Main `run(sim)` loop coordinating ML priors, localization, KB updates, and planning. |
-| `ml_model.py` | `LogisticRegression` intel reliability classifier (`intel_history.csv`) & `Ridge` signal-distance regressor (`ping_calibration.csv`). |
+| `ml_model.py` | Soft-voting `LogisticRegression + SVC` intel reliability classifier (`intel_history.csv`) & `Ridge` signal-distance regressor (`ping_calibration.csv`). |
 | `signal_model.py` | Listening-post trilateration + `sigint_pings.csv` Gaussian KDE clustering + `intel_live.csv` fusion. |
 | `kb.py` | Custom Knowledge Base from scratch: `tell`/`ask`, Robinson `unify`/`substitute`, forward chaining, backward chaining, CNF resolution + refutation, and exact frontier mine probability estimation. |
 | `planner.py` | Safe-first BFS/Dijkstra navigation, tremor-resolving exploration, and return-to-MP extraction. |

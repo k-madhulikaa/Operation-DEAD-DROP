@@ -13,9 +13,11 @@ Machine Learning Models for Operation DEAD DROP.
 import math
 import pandas as pd
 from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import VotingClassifier
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.svm import SVC
 
 from sim import MP, SIZE
 
@@ -31,14 +33,21 @@ def train_intel_classifier(history_csv_path):
 
     preprocessor = ColumnTransformer(
         transformers=[
-            ("cat", OneHotEncoder(handle_unknown="ignore"), ["claim", "source"]),
+            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), ["claim", "source"]),
             ("num", StandardScaler(), ["age_hrs", "corroborations", "signal"]),
         ]
+    )
+    ensemble = VotingClassifier(
+        estimators=[
+            ("lr", LogisticRegression(C=1.0, max_iter=1000, random_state=42)),
+            ("svc", SVC(C=1.0, probability=True, random_state=42)),
+        ],
+        voting="soft",
     )
     model = Pipeline(
         steps=[
             ("pre", preprocessor),
-            ("clf", LogisticRegression(C=1.0, max_iter=1000, random_state=42)),
+            ("clf", ensemble),
         ]
     )
     model.fit(X, y)

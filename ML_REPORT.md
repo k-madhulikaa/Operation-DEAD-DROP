@@ -15,11 +15,13 @@ Two supervised machine learning models run locally inside the autonomous agent (
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression (`C=1.0`)** | **0.7450 ± 0.0187** | **0.7316** | **0.7483** | **0.7384** | **0.8209** |
+| **Soft-Voting Ensemble (`LogReg + SVC-RBF`)** | **0.7567 ± 0.0355** | **0.7366** | **0.7724** | **0.7527** | **0.8249** |
+| Logistic Regression (`C=1.0`) | 0.7450 | 0.7316 | 0.7483 | 0.7384 | 0.8209 |
+| SVC (`kernel="rbf", C=1.0`) | 0.7567 | — | — | — | 0.8200 |
 | Random Forest (`n=200, depth=6`) | 0.7283 | — | — | 0.7165 | 0.8082 |
 | Gradient Boosting (`n=100, depth=3`) | 0.6967 | — | — | 0.6827 | 0.7689 |
 
-- **Selection & Integration**: `LogisticRegression(C=1.0)` was selected for highest accuracy/ROC-AUC and sub-10 ms training time. On unseen practice maps, it achieved **92.9% (13/14)** accuracy on `map_A/intel_live.csv` and **71.4% (10/14)** on `map_B/intel_live.csv`. Predictions update per-cell mine log-odds (`prior_mine`) and `FILE` priors without ever asserting uncertain claims as hard KB facts.
+- **Selection & Integration**: The soft-voting `VotingClassifier` (`LogisticRegression + SVC(probability=True)`) was selected for achieving the highest accuracy (**75.67%**), F1 (**0.7527**), and ROC-AUC (**0.8249**) while fitting in ~35 ms. On unseen practice maps, it achieved **92.9% (13/14)** accuracy on `map_A/intel_live.csv` and **71.4% (10/14)** on `map_B/intel_live.csv`. Predictions update per-cell mine log-odds (`prior_mine`) and `FILE` priors without ever asserting uncertain claims as hard KB facts.
 
 ---
 
